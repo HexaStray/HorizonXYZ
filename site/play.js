@@ -3,6 +3,7 @@ import { Game, colorOf, sqName } from './chess.js';
 import { piece } from './pieces.js';
 
 const $ = id => document.getElementById(id), board = $('board'), squares = [];
+const moving = !matchMedia('(prefers-reduced-motion: reduce)').matches;
 let game, you = 'w', picked = null, engine = null, thinking = false, cursor = 52, plan = '';
 
 // ---- the engine
@@ -26,7 +27,7 @@ function hear(text) {
   thinking = false;
   const m = game.pos.fromUci(word[1]);
   if (m && plan !== word[1]) $('line').textContent = `It changed its mind at the last second and went for ${game.pos.san(m)}.`;
-  if (m) setTimeout(() => { game.push(m); draw(); }, 250);
+  if (m) setTimeout(() => { game.push(m); draw(); slide(); }, 250);
 }
 function showThoughts(word) {
   const after = w => word[word.indexOf(w) + 1], mate = word.includes('mate'), n = +after(mate ? 'mate' : 'cp'), side = game.pos.turn, white = side === 'w' ? n : -n;
@@ -60,11 +61,25 @@ function draw() {
   });
   const won = end && (end.winner === you ? 'You won! ' : end.winner ? 'HorizonXYZ won. ' : 'A draw. ');
   $('status').textContent = end ? won + { checkmate: 'Checkmate', stalemate: 'Stalemate', repetition: 'Same position three times', 'fifty-move rule': 'Fifty moves without progress', 'insufficient material': 'Nobody can give mate' }[end.reason] : pos.turn === you ? (check >= 0 ? "You're in check" : 'Your move') : 'HorizonXYZ is thinking';
+  $('status').classList.toggle('busy', !end && pos.turn !== you);
   $('moves').textContent = game.sans.map((s, i) => (i % 2 ? s : `${i / 2 + 1}. ${s}`)).join(' ');
   $('moves').scrollTop = 1e6;
   $('undo').disabled = !game.moves.some((_, i) => (i % 2 === 0) === (you === 'w'));
   if (!end && pos.turn !== you && !thinking) think();
 }
+function slide() { // the last move, from where the piece was to where it is
+  if (!moving) return;
+  const u = game.positions.at(-2).uci(game.moves.at(-1)), go = (a, b) => {
+    const from = squareOf(a), to = squareOf(b), svg = to.querySelector('svg');
+    if (!svg) return;
+    to.style.zIndex = 2; // over the squares in between
+    svg.animate([{ transform: `translate(${from.offsetLeft - to.offsetLeft}px, ${from.offsetTop - to.offsetTop}px)` }, { transform: 'none' }], { duration: 190, easing: 'ease-out' }).onfinish = () => { to.style.zIndex = ''; };
+  };
+  go(u.slice(0, 2), u.slice(2, 4));
+  const castled = game.sans.at(-1).startsWith('O-O') && u[1];
+  if (castled) game.sans.at(-1).startsWith('O-O-O') ? go(`a${castled}`, `d${castled}`) : go(`h${castled}`, `f${castled}`);
+}
+const squareOf = name => squares.find((_, i) => sqName(at(i)) === name);
 function choose(list) { // which piece a pawn turns into
   return new Promise(done => {
     const box = $('promo'); box.hidden = false; box.innerHTML = '';
@@ -72,7 +87,7 @@ function choose(list) { // which piece a pawn turns into
     box.firstChild.focus();
   });
 }
-async function move(from, to) {
+async function move(from, to, dropped) {
   const name = sqName(to), list = game.pos.movesFrom(from).filter(m => target(m) === name);
   if (!list.length) return false;
   const now = game, m = list.length > 1 ? await choose(list) : list[0];
@@ -80,6 +95,7 @@ async function move(from, to) {
   picked = null;
   game.push(m);
   draw();
+  if (!dropped) slide();
   return true;
 }
 const canPick = s => !game.outcome() && game.pos.turn === you && colorOf(game.pos.board[s]) === you;
@@ -115,7 +131,7 @@ const drop = async e => {
   const d = drag; drag = null; d.ghost?.remove();
   if (!d.ghost) { if (d.again) { picked = null; draw(); } return; }
   const i = e.type === 'pointerup' ? squares.indexOf(document.elementFromPoint(e.clientX, e.clientY)?.closest('button')) : -1;
-  if (i < 0 || i === d.i || !await move(d.s, at(i))) draw();
+  if (i < 0 || i === d.i || !await move(d.s, at(i), true)) draw();
 };
 board.addEventListener('pointerup', drop);
 board.addEventListener('pointercancel', drop);
@@ -160,6 +176,7 @@ else if (/Android|iPhone|iPad|Macintosh/.test(ua)) $('what').textContent = 'The 
 
 // ---- the XYZ arrows move the sun. Z takes it up and down, and the sky follows
 const sun = $('sun'), sky = document.querySelector('.sky'), place = { x: 0, y: 0, z: 0 };
+let rising = moving;
 const limit = { x: 260, y: 260, z: 130 };
 function put() {
   const dx = (place.x - place.y) * .95, dy = (place.x + place.y) * .3;
@@ -172,7 +189,7 @@ function put() {
 sun.querySelectorAll('.axis').forEach(el => {
   const k = el.dataset.axis, way = { x: [.95, .3], y: [-.95, .3], z: [0, -1] }[k];
   let from = null;
-  el.addEventListener('pointerdown', e => { e.preventDefault(); el.setPointerCapture(e.pointerId); from = { x: e.clientX, y: e.clientY, was: place[k] }; });
+  el.addEventListener('pointerdown', e => { rising = false; e.preventDefault(); el.setPointerCapture(e.pointerId); from = { x: e.clientX, y: e.clientY, was: place[k] }; });
   el.addEventListener('pointermove', e => {
     if (!from) return;
     const px = 340 / sun.getBoundingClientRect().width, go = ((e.clientX - from.x) * way[0] + (e.clientY - from.y) * way[1]) * px;
@@ -180,4 +197,17 @@ sun.querySelectorAll('.axis').forEach(el => {
   });
   for (const t of ['pointerup', 'pointercancel']) el.addEventListener(t, () => { from = null; });
 });
-sun.addEventListener('dblclick', () => { place.x = place.y = place.z = 0; put(); });
+sun.addEventListener('dblclick', () => { rising = false; place.x = place.y = place.z = 0; put(); });
+
+if (moving) { // sunrise
+  const began = performance.now(), up = now => {
+    if (!rising) return;
+    const t = Math.min(1, Math.max(0, (now - began) / 2200));
+    place.z = -84 * (1 - t) ** 3; put();
+    if (t < 1) requestAnimationFrame(up); else rising = false;
+  };
+  requestAnimationFrame(up);
+  const chart = document.querySelector('.steps'); // the chart grows when you get to it
+  chart.classList.add('waiting');
+  new IntersectionObserver(([e], me) => { if (e.isIntersecting) { chart.classList.remove('waiting'); me.disconnect(); } }, { threshold: .4 }).observe(chart);
+}

@@ -18,6 +18,7 @@
 <body>
 <a class="skip" href="#play">Skip to the board</a>
 <header class="sky">
+  <div class="stars" aria-hidden="true"></div>
   <nav aria-label="Main">
     <a class="name" href="#top"><img src="icon.svg" alt="" width="34" height="34">HorizonXYZ</a>
     <div><a href="#play">Play</a><a href="#downloads">Download</a><a href="#how">How it works</a><a href="#setup">Help</a><a class="gh" href="https://github.com/HexaStray/HorizonXYZ">GitHub</a></div>
@@ -44,6 +45,10 @@
       <circle cx="170" cy="96" r="10" fill="#fff"/>
     </g>
   </svg>
+  <script>
+    // start before dawn, so play.js can bring the sun up
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) { document.getElementById('disc').setAttribute('transform', 'translate(0 84)'); document.getElementById('shine').style.opacity = 0; document.querySelector('.sky').style.setProperty('--dusk', .62); }
+  </script>
 </header>
 
 <main>
