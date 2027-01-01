@@ -1,0 +1,7 @@
+e2a7c606218e5544576f1b73f8cd1b1f15bf24d8b0579727375bb79d817d7295  HorizonXYZ-1.0-browser.zip
+f43f409fce57b39c8cdc7378e7b93531774aad4dfee04221d29d3403d0bc6ee4  HorizonXYZ-1.0-linux-avx2.zip
+e7f8164ed845523370f315df07b1207cb7f4f890c6037959816e4fac05c306fe  HorizonXYZ-1.0-linux.zip
+efe50c6060c6cf611406bc925e4b2e614273c0b90cd179d2d64046dd5ec01f43  HorizonXYZ-1.0-mac-apple-silicon.zip
+26470d90f998db04a9968f13c7a0b530ff13d558d6cffdff8c36ad4988648961  HorizonXYZ-1.0-mac-intel.zip
+70c76fb125f6f4b28dad3939beb62a6ed8d8f186e06b4b4e56bfa78bbb48f796  HorizonXYZ-1.0-windows-avx2.zip
+e5e6d707bf62a15c626c141f54a542df7bc09a4a271ff0f991b35adfd9ee58e7  HorizonXYZ-1.0-windows.zip

@@ -1,0 +1,7 @@
+{
+  // Cloudflare publishes the site folder and nothing else.
+  "name": "horizonxyz",
+  "compatibility_date": "2026-12-17",
+  "workers_dev": true,
+  "assets": { "directory": "./site" }
+}

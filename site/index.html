@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HorizonXYZ, a chess engine that taught itself</title>
+<meta name="description" content="A free chess engine that learned by playing itself. Play it right here at any strength, or download it for Windows, Mac and Linux.">
+<meta name="theme-color" content="#3b2a63">
+<meta property="og:type" content="website">
+<meta property="og:title" content="HorizonXYZ">
+<meta property="og:description" content="A chess engine that taught itself. Play it in your browser or download it for free.">
+<meta property="og:image" content="https://horizonxyz.whiskersvrreal.workers.dev/preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="play.js"></script>
+</head>
+<body>
+<a class="skip" href="#play">Skip to the board</a>
+<header class="sky">
+  <nav aria-label="Main">
+    <a class="name" href="#top"><img src="icon.svg" alt="" width="34" height="34">HorizonXYZ</a>
+    <div><a href="#play">Play</a><a href="#downloads">Download</a><a href="#how">How it works</a><a href="#setup">Help</a><a class="gh" href="https://github.com/HexaStray/HorizonXYZ">GitHub</a></div>
+  </nav>
+  <div class="hero" id="top">
+    <h1>Horizon<i>X</i><i>Y</i><i>Z</i></h1>
+    <p>A chess engine that learned the game by playing itself. It's small, it's quick and it's free.</p>
+    <div class="buttons">
+      <a class="btn main" id="get" href="#downloads">Download version 1.0</a>
+      <a class="btn" href="#play">Play it here</a>
+      <a class="btn" href="https://github.com/HexaStray/HorizonXYZ"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 6L3 12l5.5 6M15.5 6L21 12l-5.5 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>View on GitHub</a>
+    </div>
+    <small id="what">For Windows, Mac and Linux</small>
+  </div>
+  <svg class="sun" id="sun" viewBox="0 0 340 140" aria-hidden="true">
+    <defs><clipPath id="above"><path d="M-900-700H1240V104H-900z"/></clipPath></defs>
+    <g clip-path="url(#above)"><path id="disc" d="M90 104a80 80 0 0 1 160 0 80 80 0 0 1-160 0z" fill="#ffd36b"/></g>
+    <path d="M-900 104h2140v60H-900z" fill="#2b2550"/>
+    <g id="shine" fill="#f58a5b"><path d="M104 111h132v6H104zM122 122h96v5h-96zM142 132h56v4h-56z"/></g>
+    <g id="mover" stroke-linecap="round">
+      <g class="axis" data-axis="z"><path d="M170 96V2" stroke="transparent" stroke-width="30"/><path d="M170 96V28" stroke="#4d8dff" stroke-width="8"/><path d="M170 4l13 25h-26z" fill="#4d8dff"/></g>
+      <g class="axis" data-axis="x"><path d="M170 96l82 26" stroke="transparent" stroke-width="28"/><path d="M170 96l58 18" stroke="#ff4d5e" stroke-width="8"/><path d="M252 121l-28 5 8-26z" fill="#ff4d5e"/></g>
+      <g class="axis" data-axis="y"><path d="M170 96l-82 26" stroke="transparent" stroke-width="28"/><path d="M170 96l-58 18" stroke="#6fd44a" stroke-width="8"/><path d="M88 121l28 5-8-26z" fill="#6fd44a"/></g>
+      <circle cx="170" cy="96" r="10" fill="#fff"/>
+    </g>
+  </svg>
+</header>
+
+<main>
+<section id="play" class="wide">
+  <h2>Try to beat it</h2>
+  <p class="lead">This is the real engine, running on your own device. Nothing to install.</p>
+  <div class="table">
+    <div class="board-wrap"><div id="board" role="group" aria-label="Chess board. Use the arrow keys to move around and Enter to pick a piece and a square"></div><div id="promo" hidden></div></div>
+    <div class="side">
+      <p id="status" role="status">Your move</p>
+      <div>
+        <div class="row"><label for="level">Strength</label><output id="rating" for="level">1200</output></div>
+        <input id="level" type="range" min="500" max="2900" step="50" value="1200">
+        <div class="row ends"><span>New to chess</span><span>Everything it has</span></div>
+      </div>
+      <div class="buttons small"><button id="new">New game</button><button id="swap">Switch sides</button><button id="undo">Take back</button></div>
+      <div class="mind">
+        <h3>What it's thinking</h3>
+        <div class="bar" aria-hidden="true"><span id="bar"></span></div>
+        <dl>
+          <div><dt>Who's better</dt><dd id="score">Nobody yet</dd></div>
+          <div><dt>Turns ahead</dt><dd id="depth">0</dd></div>
+          <div><dt>Positions looked at</dt><dd id="nodes">0</dd></div>
+        </dl>
+        <p id="line">Make a move and it will show you its plan.</p>
+      </div>
+      <p id="moves" aria-label="Moves so far"></p>
+    </div>
+  </div>
+</section>
+
+<section id="downloads" class="wide band">
+  <h2>Downloads</h2>
+  <p class="lead">Version 1.0. Each one is under 200 KB, which is smaller than most photos.</p>
+  <div class="files">
+    <div><h3>Windows</h3><a class="file" href="downloads/HorizonXYZ-1.0-windows-avx2.zip"><b>Most PCs</b><span>2015 or newer, 192 KB</span></a><a class="file" href="downloads/HorizonXYZ-1.0-windows.zip"><b>Older PCs</b><span>If the other one closes by itself, 193 KB</span></a></div>
+    <div><h3>Mac</h3><a class="file" href="downloads/HorizonXYZ-1.0-mac-apple-silicon.zip"><b>Apple chip</b><span>M1 and newer, 151 KB</span></a><a class="file" href="downloads/HorizonXYZ-1.0-mac-intel.zip"><b>Intel chip</b><span>Mostly 2020 and older, 151 KB</span></a></div>
+    <div><h3>Linux</h3><a class="file" href="downloads/HorizonXYZ-1.0-linux-avx2.zip"><b>Most PCs</b><span>2015 or newer, 178 KB</span></a><a class="file" href="downloads/HorizonXYZ-1.0-linux.zip"><b>Older PCs</b><span>Slower, runs on nearly anything, 177 KB</span></a></div>
+    <div><h3>For developers</h3><a class="file" href="downloads/HorizonXYZ-1.0-browser.zip"><b>Browser version</b><span>A web worker, 161 KB</span></a><a class="file" href="https://github.com/HexaStray/HorizonXYZ"><b>Source code</b><span>Plain C, on GitHub</span></a></div>
+  </div>
+  <p class="note">Want to be sure a file arrived in one piece? Here are the <a href="downloads/checksums.txt">SHA-256 checksums</a>.</p>
+</section>
+
+<section id="how">
+  <h2>How it taught itself</h2>
+  <p>HorizonXYZ has never seen a human game, and no other engine gave it lessons. It started out knowing the rules, roughly what each piece is worth, and that the middle of the board is a nice place to be.</p>
+  <p>Then it played itself, thousands of games at a time. A small neural net studied those games, what it had thought at the time and who ended up winning, and learned to tell good positions from bad ones. The better version played the next round, and that round taught the version after it.</p>
+  <figure>
+    <figcaption>How much better each round made it, in rating points</figcaption>
+    <div class="steps" role="img" aria-label="After round one it was 175 points stronger than with no net, after round two 362, after round three 527">
+      <div style="--h:0"><b>0</b><i></i><span>No net</span></div>
+      <div style="--h:175"><b>+175</b><i></i><span>Round 1</span></div>
+      <div style="--h:362"><b>+362</b><i></i><span>Round 2</span></div>
+      <div style="--h:527"><b>+527</b><i></i><span>Round 3</span></div>
+    </div>
+    <p class="note">Each version played 100 to 200 games against the one before it, both thinking about 8,000 positions a move. The totals add those results up, so they're rough.</p>
+  </figure>
+  <p>All three rounds together came to about 10 million positions.</p>
+</section>
+
+<section>
+  <h2>How it picks a move</h2>
+  <ol class="picks">
+    <li><h3>It looks ahead</h3><p>My move, your move, my move. It follows the promising ones a long way and drops the bad ones early, because there are far too many to check them all. When a capture is hanging in the air, it keeps going until things calm down.</p></li>
+    <li><h3>It judges what it finds</h3><p>At the end of each line the neural net looks at the board and gives it a score. It sees the position from both sides at once. When a piece moves, only the part that changed gets worked out again, which is why it can do this about a million times a second.</p></li>
+    <li><h3>It remembers</h3><p>The same position can come up by different routes, so it keeps notes. It also remembers which moves worked well earlier and tries those first next time.</p></li>
+  </ol>
+</section>
+
+<section>
+  <h2>How strong is it?</h2>
+  <p>About <b>2850</b> at full strength. That comes from short matches against Stockfish 19 at its own rated levels, with a fifth of a second a move, so call it a good guess and not an official rating. The best people in the world are around 2800, though human and engine ratings aren't quite the same thing. Stockfish at full power is still far stronger.</p>
+  <p>You can turn it down to 500. At the lower settings it thinks less and misjudges more. Settings 300 points apart were tested against each other and came out about 300 points apart.</p>
+</section>
+
+<section id="setup">
+  <h2>Setting it up</h2>
+  <p>The download is only the brain. It has no board, so you add it to a chess program that does.</p>
+  <details open><summary>En Croissant</summary><ol><li>Get it from <a href="https://encroissant.org">encroissant.org</a>. It's free and runs on Windows, Mac and Linux.</li><li>Unzip HorizonXYZ and put it somewhere it can stay.</li><li>Open Engines, add a new one, and choose a local file.</li><li>Pick the HorizonXYZ file and save.</li></ol></details>
+  <details><summary>Cute Chess</summary><ol><li>Get it from <a href="https://cutechess.com">cutechess.com</a>. It's free, and it's the one to use for engine against engine.</li><li>Open Tools, then Settings, then Engines, and press the plus button.</li><li>Choose the HorizonXYZ file as the command and press OK.</li></ol></details>
+  <details><summary>Any other chess program</summary><p>Look for "Add engine", "Install engine" or "Manage engines". If it asks for a protocol, pick UCI.</p></details>
+  <details><summary>It says the file isn't safe</summary><p>Windows and Mac warn you about programs they don't know. Signing costs money every year, so HorizonXYZ isn't signed. You can check the file against the <a href="downloads/checksums.txt">checksums</a>, or read the code and build it yourself.</p><p>On Windows, press "More info" and then "Run anyway". On a Mac, try to open it once, then go to System Settings, Privacy &amp; Security, and allow it there. If Mac or Linux says it isn't allowed to run, open a terminal in its folder and type <code>chmod +x horizonxyz</code>.</p></details>
+  <details><summary>I opened it and got a black window</summary><p>That's normal. It's waiting for a chess program to talk to it. Close it and add it to one of the programs above.</p></details>
+</section>
+
+<section>
+  <h2>Settings</h2>
+  <div class="scroll"><table>
+    <tr><th>Setting</th><th>What it does</th><th>Starts at</th></tr>
+    <tr><td><code>Hash</code></td><td>Memory for its notes, in MB. More helps in long games</td><td>32</td></tr>
+    <tr><td><code>UCI_LimitStrength</code></td><td>Turn this on to make it weaker</td><td>off</td></tr>
+    <tr><td><code>UCI_Elo</code></td><td>How weak, from 500 to 2900</td><td>1500</td></tr>
+    <tr><td><code>UCI_Chess960</code></td><td>For Chess960. Most programs set this for you</td><td>off</td></tr>
+    <tr><td><code>Clear Hash</code></td><td>Forgets everything from earlier games</td><td>a button</td></tr>
+    <tr><td><code>EvalFile</code></td><td>Loads another net, if you've trained one</td><td>built in</td></tr>
+  </table></div>
+  <p>It uses one processor core. You can also talk to it yourself:</p>
+  <pre><code>position startpos moves e2e4 e7e5
+go movetime 1000</code></pre>
+</section>
+
+<section>
+  <h2>Can I use it in my own project?</h2>
+  <p>Download it, play it, analyse with it, enter it in tournaments and read the code as much as you like. If you want to put the engine or parts of it in something you're making, ask first by <a href="https://github.com/HexaStray/HorizonXYZ/issues">opening an issue</a>. The <a href="https://github.com/HexaStray/HorizonXYZ/blob/main/LICENSE">licence</a> is short and in plain English.</p>
+  <p>Found a bug, or a game where it did something silly? That's what issues are for too.</p>
+</section>
+</main>
+
+<footer>
+  <p>HorizonXYZ is made by HexaStray. It also plays on <a href="https://trickystray.whiskersvrreal.workers.dev">TrickyStray</a>, next to eleven cats.</p>
+  <p><a href="https://github.com/HexaStray/HorizonXYZ">GitHub</a> <a href="#downloads">Downloads</a> <a href="#top">Back to the top</a></p>
+</footer>
+</body>
+</html>
